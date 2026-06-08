@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Binance Futures Testnet | Web UI</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="background-blobs">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+    </div>
+
+    <main class="container">
+        <header>
+            <h1>Trading Dashboard</h1>
+            <p class="subtitle">Binance Futures Testnet</p>
+        </header>
+
+        <div class="dashboard-grid">
+            <!-- Order Form Panel -->
+            <section class="glass-panel form-panel">
+                <h2>Place Order</h2>
+                <form id="orderForm">
+                    <div class="form-group">
+                        <label for="symbol">Symbol</label>
+                        <input type="text" id="symbol" name="symbol" value="BTCUSDT" required>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="side">Side</label>
+                            <select id="side" name="side">
+                                <option value="BUY">Long (BUY)</option>
+                                <option value="SELL">Short (SELL)</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="order_type">Order Type</label>
+                            <select id="order_type" name="order_type" onchange="togglePriceFields()">
+                                <option value="MARKET">Market</option>
+                                <option value="LIMIT">Limit</option>
+                                <option value="STOP_MARKET">Stop Market</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="quantity">Quantity</label>
+                        <input type="number" id="quantity" name="quantity" step="0.001" value="0.01" required>
+                    </div>
+
+                    <div class="form-group hidden" id="price_group">
+                        <label for="price">Limit Price</label>
+                        <input type="number" id="price" name="price" step="0.01">
+                    </div>
+
+                    <div class="form-group hidden" id="stop_price_group">
+                        <label for="stop_price">Stop Price</label>
+                        <input type="number" id="stop_price" name="stop_price" step="0.01">
+                    </div>
+
+                    <button type="submit" class="submit-btn" id="submitBtn">
+                        <span id="btnText">Execute Trade</span>
+                        <div class="spinner hidden" id="btnSpinner"></div>
+                    </button>
+                </form>
+            </section>
+
+            <!-- Console Log Panel -->
+            <section class="glass-panel console-panel">
+                <h2>Execution Logs</h2>
+                <div class="console-output" id="consoleOutput">
+                    <div class="log-entry system">System initialized. Ready to place orders on Testnet.</div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <script src="/static/script.js"></script>
+</body>
+</html>
